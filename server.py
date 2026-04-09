@@ -109,20 +109,22 @@ async def run_download_job(job_id: str, request: DownloadRequest):
     try:
         # Create argparse Namespace with parameters from request
         args = argparse.Namespace(
-            mode=str(request.mode),
-            usernames=request.usernames.split(",") if request.usernames else None,
-            model_ids=request.model_ids.split(",") if request.model_ids else None,
-            tags=request.tags.split(",") if request.tags else None,
-            model_version_ids=request.model_version_ids.split(",")
+            mode=request.mode,  # Keep as int
+            username=request.usernames
+            if request.usernames
+            else None,  # Single string, not split
+            model_id=request.model_ids if request.model_ids else None,
+            tags=request.tags if request.tags else None,
+            model_version_id=request.model_version_ids
             if request.model_version_ids
             else None,
             quality=request.quality,
             redownload=request.redownload,
             max_images=request.max_images,
-            filter_tags=request.filter_tags.split(",") if request.filter_tags else [],
-            disable_prompt_check=request.disable_prompt_check,
+            filter_tags=request.filter_tags if request.filter_tags else None,
+            disable_prompt_check="y" if request.disable_prompt_check else "n",
             no_videos=request.no_videos,
-            semaphore=request.semaphore_limit,
+            semaphore_limit=request.semaphore_limit,
             deep_scan=request.deep_scan,
             output_dir=DEFAULT_OUTPUT_DIR,
             timeout=60,
