@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CivitAI Image Grabber</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Left Panel: Form -->
+        <div class="left-panel">
+            <h1>CivitAI Downloader</h1>
+            
+            <form id="download-form">
+                <div class="form-group">
+                    <label for="mode">Mode</label>
+                    <select id="mode" name="mode" required>
+                        <option value="1">By Username</option>
+                        <option value="2">By Model ID</option>
+                        <option value="3">By Tag</option>
+                        <option value="4">By Model Version ID</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="group-usernames">
+                    <label for="usernames">Usernames (comma-separated)</label>
+                    <input type="text" id="usernames" placeholder="user1, user2">
+                </div>
+
+                <div class="form-group" id="group-model-ids" style="display: none;">
+                    <label for="model_ids">Model IDs (comma-separated)</label>
+                    <input type="text" id="model_ids" placeholder="12345, 67890">
+                </div>
+
+                <div class="form-group" id="group-tags" style="display: none;">
+                    <label for="tags">Tags (comma-separated)</label>
+                    <input type="text" id="tags" placeholder="anime, portrait">
+                </div>
+
+                <div class="form-group" id="group-model-version-ids" style="display: none;">
+                    <label for="model_version_ids">Model Version IDs (comma-separated)</label>
+                    <input type="text" id="model_version_ids" placeholder="789012">
+                </div>
+
+                <div class="form-group" id="group-filter-tags">
+                    <label for="filter_tags">Filter Tags (optional)</label>
+                    <input type="text" id="filter_tags" placeholder="tag1, tag2">
+                </div>
+
+                <div class="form-group">
+                    <label for="quality">Quality</label>
+                    <select id="quality" name="quality">
+                        <option value="1">SD (Standard Definition)</option>
+                        <option value="2">HD (High Definition)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="max_images">Max Images (leave empty for unlimited)</label>
+                    <input type="number" id="max_images" placeholder="Unlimited" min="1">
+                </div>
+
+                <div class="form-group">
+                    <label for="semaphore_limit">Concurrent Downloads</label>
+                    <input type="number" id="semaphore_limit" value="5" min="1" max="20">
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <label>
+                        <input type="checkbox" id="no_videos">
+                        Skip Videos
+                    </label>
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <label>
+                        <input type="checkbox" id="redownload">
+                        Allow Redownload
+                    </label>
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <label>
+                        <input type="checkbox" id="disable_prompt_check">
+                        Disable Prompt Check
+                    </label>
+                </div>
+
+                <div class="form-group checkbox-group" id="group-deep-scan">
+                    <label>
+                        <input type="checkbox" id="deep_scan">
+                        Deep Scan (for large collections)
+                    </label>
+                </div>
+
+                <div class="buttons">
+                    <button type="submit" class="btn btn-primary">Start Download</button>
+                    <button type="button" class="btn btn-secondary" id="clear-log">Clear Log</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Right Panel: Tabs -->
+        <div class="right-panel">
+            <div class="tabs">
+                <button class="tab active" data-tab="log">Live Log</button>
+                <button class="tab" data-tab="history">History</button>
+            </div>
+
+            <!-- Log Tab -->
+            <div class="tab-content active" id="tab-log">
+                <div class="progress-section">
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="progress-bar"></div>
+                    </div>
+                    <div class="progress-stats">
+                        <span>Downloaded: <strong id="stat-downloaded">0</strong></span>
+                        <span>Skipped: <strong id="stat-skipped">0</strong></span>
+                        <span>Total: <strong id="stat-total">0</strong></span>
+                    </div>
+                </div>
+
+                <div class="log-container" id="log-container">
+                    <div class="log-placeholder">No active downloads. Start a download to see logs here.</div>
+                </div>
+            </div>
+
+            <!-- History Tab -->
+            <div class="tab-content" id="tab-history">
+                <div class="history-controls">
+                    <input type="text" id="history-search" placeholder="Search by target or path...">
+                    <button class="btn btn-secondary" id="refresh-history">Refresh</button>
+                </div>
+
+                <div class="history-table-container">
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Target</th>
+                                <th>Type</th>
+                                <th>Quality</th>
+                                <th>Path</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-tbody">
+                            <tr>
+                                <td colspan="5" class="loading">Loading history...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
